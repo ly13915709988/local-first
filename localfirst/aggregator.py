@@ -10,7 +10,6 @@ class ResultAggregator:
 
     def aggregate(self, cloud: CloudResult, local: LocalResult) -> str:
         # MVP：拼接云端结果 + 本地上下文
-        original = local.local_map.get("original_text", "")
         return (
             f"原始数据长度: {local.local_map.get('original_length', 0)}\n"
             f"云端分析: {cloud.content}\n"

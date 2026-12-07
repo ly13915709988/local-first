@@ -43,7 +43,8 @@ def make_extractor() -> Callable[[str], LocalResult]:
     def _extract(text: str) -> LocalResult:
         features = _extract_numeric_features(text) + _extract_entity_features(text)
         # 本地映射：保留原文→特征的对应（不出本机）
-        local_map = {"original_length": len(text), "original_text": text}
+        # 仅保留长度等非原文特征；原文永不出本机
+        local_map = {"original_length": len(text)}
         return LocalResult(features=features, local_map=local_map)
 
     return _extract
