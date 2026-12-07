@@ -3,6 +3,9 @@
 > **用云端模型，但原文永不出本机。**
 > local-first 是本地特征提取 + 云端推理 + 本地还原：敏感数据不出本机，云端只收到数学特征。
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/ly13915709988/local-first/actions/workflows/ci.yml/badge.svg)](https://github.com/ly13915709988/local-first/actions)
+
 ---
 
 ## 为什么需要它
@@ -26,6 +29,15 @@
 可组合使用；local-first 保证最强（云端拿不到原文），privy 保证弱一些（提高拼凑成本）。
 
 ---
+
+## 安装与测试
+
+```bash
+git clone https://github.com/ly13915709988/local-first.git
+cd local-first
+python -m pip install -e .
+python -m unittest discover -s tests
+```
 
 ## 它怎么处理
 
