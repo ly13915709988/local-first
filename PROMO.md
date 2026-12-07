@@ -1,6 +1,6 @@
-# local-first 推广文案
+# local-first promotion copy
 
-## 1. Hacker News
+## Hacker News (English)
 
 **Title:** Show HN: local-first – Use cloud LLMs without sending raw data
 
@@ -22,73 +22,52 @@ Honest: not cryptographic. Feature extraction loses some info. Outputs confidenc
 Repo: https://github.com/ly13915709988/local-first
 ```
 
-## 2. Reddit r/LocalLLaMA
+## Reddit r/LocalLLaMA (English)
 
-**Title:** local-first: open-source tool to use cloud LLMs without sending raw data
+**Title:** local-first: use cloud LLMs without sending raw data (feature extraction only)
 
 **Body:**
 ```
-TL;DR: local-first extracts mathematical features locally, sends only features to cloud LLM, restores locally. The provider never sees raw data.
+TL;DR: Instead of redacting PII, local-first extracts mathematical features from your sensitive data locally, sends only those features to the cloud LLM, and restores the result locally. The cloud never sees raw text.
 
-I needed to analyze chemical/process data with GPT-4o but couldn't leak substance names. Existing redaction (PasteGuard etc) only strips PII.
+I needed to analyze chemical engineering data with GPT-4o but couldn't send substance names and process parameters. Existing redaction tools only strip PII and pretend redaction has no side effects.
 
 - Local feature extraction (numeric + entity category)
-- Cloud receives only features
+- Cloud receives only features, not text
 - Local result aggregation
-- Zero deps, consumer hardware
+- Zero deps, consumer hardware friendly
 
-Honest: not crypto. Feature extraction loses info. Confidence intervals.
+Honest: not cryptographic. Feature extraction loses some info. Outputs confidence level.
+
+Repo: https://github.com/ly13915709988/local-first
+
+Part of a suite with privy (sharding proxy) and judgeguard (judge auditor).
+```
+
+## Reddit r/privacy (English)
+
+**Title:** local-first: cloud LLM inference where raw data never leaves your machine
+
+**Body:**
+```
+local-first extracts mathematical features from sensitive data locally, sends only features to a cloud LLM, and restores the result locally. The provider never sees raw text.
+
+Use case: chemical engineering analysis, code review, business decisions where substance names / process params / internal APIs can't leave.
+
+Honest: not a cryptographic guarantee. Feature extraction loses info. Outputs confidence level.
 
 Repo: https://github.com/ly13915709988/local-first
 ```
 
-## 3. 掘金（中文）
+## V2EX (Chinese)
 
-**标题：** 用云端模型但不想泄露机密？local-first 原文永不出本机
-
-**正文：**
-```
-你要用 GPT-4o 做化学工程分析，但不想让云端看到物质名和工艺参数。
-现有脱敏工具只做 PII 正则，对领域实体无能为力。
-
-local-first 不同：本地提取特征，云端只收特征，原文不出本机。
-
-```python
-from localfirst import LocalExtractor, FeatureProxy, ResultAggregator
-
-raw = "物质=丙烯酸甲酯, 温度=180, 压力=2.5"
-local = LocalExtractor().extract(raw)
-cloud = FeatureProxy().send(local)
-result = ResultAggregator().aggregate(cloud, local)
-```
-
-消费级硬件可用，诚实标注精度 trade-off。
-
-https://github.com/ly13915709988/local-first
-```
-
-## 4. V2EX
-
-**标题：** local-first — 用云端模型，原文永不出本机
+**标题：** local-first — 用云端模型，但原文永不出本机
 
 **正文：**
 ```
-本地特征提取+云端推理+本地还原，消费级硬件可用。
-https://github.com/ly13915709988/local-first
-```
+现有脱敏工具只做 PII 正则，对物质名、工艺参数、内部 API 无能为力，且假装脱敏无副作用。
 
-## 5. Twitter/X
-
-```
-1/ You want cloud LLMs but don't want them to see your secrets.
-
-local-first extracts features locally, sends only features to cloud, restores locally.
-
-The provider never sees raw data.
-
-2/ Honest: not crypto. Feature extraction loses info. Confidence intervals.
-
-3/ Open source, MIT, consumer hardware.
+local-first 不同：本地提取数学特征，云端只收特征，原文不出本机。消费级硬件可用，零依赖。
 
 https://github.com/ly13915709988/local-first
 ```
