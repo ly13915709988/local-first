@@ -15,6 +15,18 @@
 
 ---
 
+## 三者分工（judgeguard / privy / local-first）
+
+| 项目 | 定位 | 一句话 |
+|---|---|---|
+| **judgeguard** | LLM-as-a-Judge 监理 | 给 judge 做可信度体检 |
+| **privy** | 单云端隐私分片代理 | 分片+加噪+诱饵，提高拼凑成本 |
+| **local-first** | 本地特征提取 | 云端根本拿不到原文 |
+
+可组合使用；local-first 保证最强（云端拿不到原文），privy 保证弱一些（提高拼凑成本）。
+
+---
+
 ## 它怎么处理
 
 ```
@@ -69,6 +81,14 @@ print(result)
 - **非密码学保证**：本地小模型提取特征，存在信息损失
 - **精度 trade-off**：本地提取越粗，云端推理越不准
 - **关键决策请用原始数据复核**
+
+---
+
+## CI
+
+```bash
+python -m unittest discover -s tests
+```
 
 ---
 
