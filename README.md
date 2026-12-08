@@ -76,6 +76,7 @@ print(result)
 ```bash
 git clone https://github.com/ly13915709988/localfirst-privacy.git
 cd localfirst-privacy
+pip install localfirst-privacy
 python -m pip install -e .
 python -m unittest discover -s tests
 ```
