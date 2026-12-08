@@ -1,12 +1,12 @@
 [English](README.md) | [中文](README.zh.md)
 
-# local-first
+# localfirst-privacy
 
 > **用云端模型，但原文永不出本机。**
-> local-first 是本地特征提取 + 云端推理 + 本地还原：敏感数据不出本机，云端只收到数学特征。
+> localfirst-privacy 是本地特征提取 + 云端推理 + 本地还原：敏感数据不出本机，云端只收到数学特征。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/ly13915709988/local-first/actions/workflows/ci.yml/badge.svg)](https://github.com/ly13915709988/local-first/actions)
+[![CI](https://github.com/ly13915709988/localfirst-privacy/actions/workflows/ci.yml/badge.svg)](https://github.com/ly13915709988/localfirst-privacy/actions)
 
 ---
 
@@ -16,27 +16,27 @@
 
 现有脱敏工具（PasteGuard / Maskit）只做 PII 正则，且假装脱敏无副作用。privy 分片+加噪仍让部分原文出本机。
 
-**local-first 不同：特征本地提取，云端只收特征，原文不出本机。**
+**localfirst-privacy 不同：特征本地提取，云端只收特征，原文不出本机。**
 
 ---
 
-## 三者分工（judgeguard / privy / local-first）
+## 三者分工（judgeguard / privy / localfirst-privacy）
 
 | 项目 | 定位 | 一句话 |
 |---|---|---|
 | **judgeguard** | LLM-as-a-Judge 监理 | 给 judge 做可信度体检 |
 | **privy** | 单云端隐私分片代理 | 分片+加噪+诱饵，提高拼凑成本 |
-| **local-first** | 本地特征提取 | 云端根本拿不到原文 |
+| **localfirst-privacy** | 本地特征提取 | 云端根本拿不到原文 |
 
-可组合使用；local-first 保证最强（云端拿不到原文），privy 保证弱一些（提高拼凑成本）。
+可组合使用；localfirst-privacy 保证最强（云端拿不到原文），privy 保证弱一些（提高拼凑成本）。
 
 ---
 
 ## 安装与测试
 
 ```bash
-git clone https://github.com/ly13915709988/local-first.git
-cd local-first
+git clone https://github.com/ly13915709988/localfirst-privacy.git
+cd localfirst-privacy
 python -m pip install -e .
 python -m unittest discover -s tests
 ```
@@ -84,7 +84,7 @@ print(result)
 
 - **judgeguard**：给 LLM-as-a-Judge 打分的评委监理
 - **privy**：单云端隐私分片代理（提高拼凑成本）
-- **local-first**：本地特征提取 + 云端推理（云端根本拿不到原文）
+- **localfirst-privacy**：本地特征提取 + 云端推理（云端根本拿不到原文）
 
 三个项目同一个团队，可组合使用。
 
@@ -109,13 +109,13 @@ python -m unittest discover -s tests
 ## 企业版
 
 需要私有化部署、自定义特征模板、审计日志、SSO？
-📧 enterprise@local-first.dev
+📧 enterprise@localfirst-privacy.dev
 
 ---
 
 ## 赞助
 
-如果 local-first 帮你保护了数据隐私，请考虑赞助：
+如果 localfirst-privacy 帮你保护了数据隐私，请考虑赞助：
 
 | 档位 | 价格 | 回报 |
 |---|---|---|

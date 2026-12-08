@@ -1,12 +1,12 @@
 [English](README.md) | [中文](README.zh.md)
 
-# local-first
+# localfirst-privacy
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-[![CI](https://github.com/ly13915709988/local-first/actions/workflows/ci.yml/badge.svg)](https://github.com/ly13915709988/local-first/actions)
+[![CI](https://github.com/ly13915709988/localfirst-privacy/actions/workflows/ci.yml/badge.svg)](https://github.com/ly13915709988/localfirst-privacy/actions)
 
 > **Use cloud models, but the raw text never leaves your machine.**
-> local-first is local feature extraction + cloud inference + local restore: sensitive data stays on-device; the cloud only receives mathematical features.
+> localfirst-privacy is local feature extraction + cloud inference + local restore: sensitive data stays on-device; the cloud only receives mathematical features.
 
 ---
 
@@ -16,19 +16,19 @@ You want to use GPT-4o / Claude for chemical-engineering analysis, code review, 
 
 Existing redaction tools (PasteGuard / Maskit) only strip PII with regex and pretend redaction has no side effects. privy's sharding+noise still lets some raw text leave the machine.
 
-**local-first is different: features are extracted locally; the cloud only receives features; raw data never leaves the machine.**
+**localfirst-privacy is different: features are extracted locally; the cloud only receives features; raw data never leaves the machine.**
 
 ---
 
-## Three-way division of labor (judgeguard / privy / local-first)
+## Three-way division of labor (judgeguard / privy / localfirst-privacy)
 
 | Project | Position | One-liner |
 |---|---|---|
 | **judgeguard** | LLM-as-a-Judge supervisor | Audit judge trustworthiness |
 | **privy** | Single-cloud privacy sharding proxy | Split + noise + decoy, raise reassembly cost |
-| **local-first** | Local feature extraction | Cloud never gets raw data at all |
+| **localfirst-privacy** | Local feature extraction | Cloud never gets raw data at all |
 
-Can be combined; local-first provides the strongest guarantee (cloud gets no raw data), privy a weaker one (raises reassembly cost).
+Can be combined; localfirst-privacy provides the strongest guarantee (cloud gets no raw data), privy a weaker one (raises reassembly cost).
 
 ---
 
@@ -74,8 +74,8 @@ print(result)
 ## Install & test
 
 ```bash
-git clone https://github.com/ly13915709988/local-first.git
-cd local-first
+git clone https://github.com/ly13915709988/localfirst-privacy.git
+cd localfirst-privacy
 python -m pip install -e .
 python -m unittest discover -s tests
 ```
@@ -86,7 +86,7 @@ python -m unittest discover -s tests
 
 - **judgeguard**: supervisor for LLM-as-a-Judge
 - **privy**: single-cloud privacy sharding proxy (raises reassembly cost)
-- **local-first**: local feature extraction + cloud inference (cloud never gets raw data)
+- **localfirst-privacy**: local feature extraction + cloud inference (cloud never gets raw data)
 
 Three projects by the same team, composable.
 
@@ -111,13 +111,13 @@ python -m unittest discover -s tests
 ## Enterprise
 
 Private deploy, custom feature templates, audit logs, SSO?
-📧 enterprise@local-first.dev
+📧 enterprise@localfirst-privacy.dev
 
 ---
 
 ## Sponsorship
 
-If local-first helped protect your data privacy, consider sponsoring:
+If localfirst-privacy helped protect your data privacy, consider sponsoring:
 
 | Tier | Price | Perks |
 |---|---|---|
